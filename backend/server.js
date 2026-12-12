@@ -576,7 +576,7 @@ app.get('/api/pages', async (req, res) => {
 // CREATE A PAGE
 app.post('/api/pages', async (req, res) => {
   try {
-    const { pageId, name, category, status } = req.body
+   const { pageId, name, category, status, html, css, settings } = req.body
 
     if (!pageId || !name?.trim()) {
       return res.status(400).json({
@@ -592,13 +592,15 @@ app.post('/api/pages', async (req, res) => {
       })
     }
 
-    const page = await Page.create({
+      const page = await Page.create({
       pageId,
       name: name.trim(),
       category: category || 'General',
       status: status || 'Draft',
+      html: typeof html === 'string' ? html : '',
+      css: typeof css === 'string' ? css : '',
+      settings: settings && typeof settings === 'object' ? settings : {},
     })
-
     res.status(201).json(page)
   } catch (error) {
     console.error('POST /api/pages failed:', error)
