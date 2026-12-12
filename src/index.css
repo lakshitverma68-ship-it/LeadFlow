@@ -1,0 +1,815 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   LEADFLOW — GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+  font-family: Inter, system-ui, Arial, sans-serif;
+  color-scheme: dark;
+
+  --bg-main: #090b12;
+  --bg-sidebar: #0d101a;
+  --bg-card: #141927;
+  --bg-hover: #1c2435;
+  --bg-input: #101625;
+
+  --border-color: #252d40;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #a0aec0;
+  --text-muted: #718096;
+
+  --accent: #8b5cf6;
+  --accent-hover: #7c3aed;
+  --accent-secondary: #6366f1;
+
+  --success: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+
+  --shadow-card: 0 12px 35px rgba(0, 0, 0, .22);
+  --shadow-glow: 0 0 35px rgba(139, 92, 246, .12);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-main: #f5f6fb;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-hover: #f1effb;
+  --bg-input: #f8fafc;
+
+  --border-color: #e5e7ef;
+
+  --text-primary: #171827;
+  --text-secondary: #596174;
+  --text-muted: #8992a3;
+
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --accent-secondary: #4f46e5;
+
+  --shadow-card: 0 10px 30px rgba(30, 30, 60, .06);
+  --shadow-glow: 0 0 30px rgba(124, 58, 237, .06);
+}
+
+/* RESET */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: Inter, system-ui, Arial, sans-serif;
+  transition: background .25s ease, color .25s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(139, 92, 246, .35);
+  color: white;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #394153;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* GLOBAL TRANSITIONS */
+
+body,
+button,
+input,
+textarea,
+select,
+.lf-card {
+  transition:
+    background-color .25s ease,
+    color .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+/* REUSABLE CARD */
+
+.lf-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+/* PRIMARY BUTTON */
+
+.lf-primary-btn {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: white;
+  border: none;
+  border-radius: 11px;
+  padding: 11px 18px;
+  font-weight: 650;
+  transition: .2s ease;
+}
+
+.lf-primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(139, 92, 246, .3);
+}
+
+/* FOCUS ACCESSIBILITY */
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   LEADFLOW VISUAL EDITOR
+========================================= */
+
+.lf-editor {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-main);
+  color: var(--text-primary);
+}
+
+.lf-editor-header {
+  min-height: 72px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.lf-editor-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lf-editor-title strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lf-editor-title span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.lf-editor-back,
+.lf-editor-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  transition: .2s ease;
+}
+
+.lf-editor-back:hover,
+.lf-editor-actions button:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+.lf-editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lf-device-controls {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-input);
+}
+
+.lf-editor-actions .lf-device-controls button {
+  min-height: 32px;
+  min-width: 34px;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+}
+
+.lf-editor-actions .lf-device-controls button.active {
+  background: var(--accent);
+  color: white;
+}
+
+.lf-editor-actions .lf-editor-save {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: white;
+  border: 0;
+}
+
+.lf-editor-actions .lf-editor-export {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+/* MAIN EDITOR WORKSPACE */
+
+.lf-editor-workspace {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  overflow: hidden;
+}
+
+/* EDITOR SIDEBAR */
+
+.lf-editor-sidebar {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+}
+
+.lf-editor-panel {
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-card);
+  flex-shrink: 0;
+}
+
+.lf-editor-panel h3 {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* CANVAS AREA */
+
+.lf-editor-canvas-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg-main);
+}
+
+.lf-editor-canvas-label {
+  flex-shrink: 0;
+}
+
+.lf-editor-canvas {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px;
+  background: var(--bg-main);
+}
+
+/* GRAPESJS ROOT */
+
+.lf-editor-canvas .gjs-editor {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* GRAPESJS CANVAS SCROLLING */
+
+.lf-editor .gjs-cv-canvas {
+  background: #0b0f19;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+.lf-editor .gjs-cv-canvas__frames {
+  min-height: 100%;
+  overflow: visible !important;
+}
+
+.lf-editor .gjs-frame-wrapper {
+  background: white;
+}
+
+.lf-editor .gjs-frame {
+  background: white;
+}
+
+/* OPTIONAL GRAPES CANVAS WRAPPER */
+
+.lf-grapes-canvas {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: #fff;
+}
+
+/* GRAPESJS INTERFACE */
+
+.lf-editor .gjs-one-bg {
+  background-color: var(--bg-card);
+}
+
+.lf-editor .gjs-two-color {
+  color: var(--text-primary);
+}
+
+.lf-editor .gjs-three-bg {
+  background-color: var(--accent);
+  color: white;
+}
+
+.lf-editor .gjs-four-color,
+.lf-editor .gjs-four-color-h:hover {
+  color: var(--accent);
+}
+
+.lf-editor .gjs-pn-panel {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+.lf-editor .gjs-block {
+  min-height: 65px;
+  margin: 5px;
+  padding: 12px 5px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--bg-input);
+  box-shadow: none;
+  color: var(--text-secondary);
+  transition: .2s ease;
+}
+
+.lf-editor .gjs-block:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  box-shadow: 0 4px 15px rgba(139, 92, 246, .12);
+}
+
+.lf-editor .gjs-block-label {
+  font-size: 11px;
+}
+
+.lf-editor .gjs-block-category {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.lf-editor .gjs-sm-sector {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+.lf-editor .gjs-sm-sector-title {
+  padding: 12px;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.lf-editor .gjs-sm-property {
+  padding: 7px 4px;
+}
+
+.lf-editor .gjs-field,
+.lf-editor .gjs-input-holder input,
+.lf-editor .gjs-field select {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.lf-editor .gjs-label {
+  color: var(--text-secondary);
+}
+
+.lf-editor .gjs-toolbar,
+.lf-editor .gjs-badge,
+.lf-editor .gjs-resizer-h {
+  background: var(--accent);
+  color: white;
+}
+
+/* COLOR PANEL */
+
+.lf-color-panel + .lf-color-panel {
+  margin-top: 2px;
+}
+
+.lf-color-panel .lf-color-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-height: 190px;
+  overflow-y: auto;
+  padding: 3px;
+}
+
+/* MEDIA LIBRARY */
+
+.lf-media-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lf-upload-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 11px;
+  border: 1px dashed var(--accent);
+  border-radius: 9px;
+  background: rgba(139, 92, 246, .1);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  transition: .2s ease;
+}
+
+.lf-upload-button:hover {
+  background: rgba(139, 92, 246, .2);
+  border-style: solid;
+}
+
+.lf-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lf-media-item {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--bg-input);
+}
+
+.lf-media-insert {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.lf-media-insert img {
+  display: block;
+  width: 100%;
+  height: 76px;
+  object-fit: cover;
+}
+
+.lf-media-insert span {
+  display: block;
+  padding: 6px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.lf-media-item p {
+  overflow: hidden;
+  margin: 0;
+  padding: 0 7px 7px;
+  color: var(--text-muted);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lf-media-delete {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, .75);
+  color: white;
+}
+
+.lf-media-empty {
+  margin: 0;
+  padding: 15px 8px;
+  border: 1px dashed var(--border-color);
+  border-radius: 9px;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* IMAGE CONTROLS */
+
+.lf-image-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lf-image-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lf-image-field label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lf-image-field input,
+.lf-image-field select {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  outline: none;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.lf-image-field input:focus,
+.lf-image-field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, .15);
+}
+
+.lf-image-controls .lf-upload-button {
+  margin-top: 3px;
+}
+
+/* LINK SETTINGS */
+
+.lf-link-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.lf-link-checkbox input {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+}
+
+/* TYPOGRAPHY CONTROLS */
+
+.lf-typography-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lf-typography-toolbar {
+  display: flex;
+  gap: 7px;
+}
+
+.lf-typography-toolbar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 36px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  transition: .2s ease;
+}
+
+.lf-typography-toolbar button:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.lf-typography-toolbar button.active {
+  background: rgba(139, 92, 246, .18);
+  border-color: var(--accent);
+  color: #a78bfa;
+}
+
+/* AUTO SAVE STATUS */
+
+.lf-save-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  white-space: nowrap;
+  padding: 0 12px;
+}
+
+.lf-save-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  flex-shrink: 0;
+}
+
+.lf-save-dot.saving {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, .4);
+}
+
+.lf-save-dot.saved {
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, .4);
+}
+
+.lf-save-dot.failed {
+  background: #ef4444;
+}
+
+/* EDITOR RESPONSIVENESS */
+
+@media (max-width: 850px) {
+  .lf-editor-header {
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+
+  .lf-editor-title {
+    display: none;
+  }
+
+  .lf-editor-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .lf-editor-workspace {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .lf-editor-sidebar {
+    padding: 8px;
+  }
+
+  .lf-editor-canvas {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 550px) {
+  .lf-editor-header {
+    gap: 8px;
+  }
+
+  .lf-editor-actions {
+    gap: 5px;
+  }
+
+  .lf-editor-actions button {
+    padding: 0 8px;
+  }
+
+  .lf-editor-workspace {
+    grid-template-columns: 125px minmax(0, 1fr);
+  }
+
+  .lf-editor-panel {
+    padding: 8px;
+  }
+
+  .lf-editor-actions .lf-editor-export {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .lf-editor {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .lf-editor-workspace {
+    min-width: 0;
+  }
+
+  .lf-editor-canvas-area {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .lf-editor-canvas {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

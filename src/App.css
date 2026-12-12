@@ -1,0 +1,700 @@
+
+/* ==========================================
+   LEADFLOW — PREMIUM SAAS DASHBOARD
+   ========================================== */
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #6244b8 transparent;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.35);
+}
+
+/* MAIN APPLICATION */
+#root > div {
+  isolation: isolate;
+}
+
+/* SIDEBAR */
+#root aside.fixed {
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(124, 58, 237, 0.16), transparent 45%),
+    var(--bg-sidebar) !important;
+  border-right: 1px solid rgba(139, 92, 246, 0.14) !important;
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.12);
+}
+
+#root aside.fixed > div:first-child {
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(139, 92, 246, 0.12);
+}
+
+#root aside nav button {
+  position: relative;
+  min-height: 46px;
+  border: 1px solid transparent;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+#root aside nav button:hover {
+  transform: translateX(3px);
+  border-color: rgba(139, 92, 246, 0.18);
+}
+
+#root aside nav button[class*="from-violet-600"] {
+  background: linear-gradient(
+    100deg,
+    rgba(124, 58, 237, 0.22),
+    rgba(79, 70, 229, 0.09)
+  ) !important;
+  border-color: rgba(139, 92, 246, 0.22);
+  box-shadow: inset 3px 0 0 #8b5cf6;
+}
+
+/* SIDEBAR PROMOTION CARD */
+#root aside .border-violet-500\/20 {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(124, 58, 237, 0.2),
+    rgba(79, 70, 229, 0.08),
+    rgba(15, 23, 42, 0.1)
+  ) !important;
+  box-shadow: 0 12px 35px rgba(76, 29, 149, 0.12);
+}
+
+#root aside .border-violet-500\/20::after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  top: -70px;
+  right: -45px;
+  border-radius: 50%;
+  background: rgba(139, 92, 246, 0.15);
+  filter: blur(25px);
+  pointer-events: none;
+}
+
+/* TOP NAVIGATION */
+#root main > header {
+  background: color-mix(in srgb, var(--bg-sidebar) 88%, transparent) !important;
+  border-bottom-color: rgba(139, 92, 246, 0.15) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+#root main > header h2 {
+  font-size: 16px;
+  letter-spacing: -0.3px;
+}
+
+#root main > header button {
+  transition: all 0.22s ease;
+}
+
+#root main > header button:hover {
+  border-color: rgba(139, 92, 246, 0.35);
+  transform: translateY(-2px);
+}
+
+/* PAGE CONTENT */
+#root main > div {
+  animation: lf-page-enter 0.4s ease both;
+}
+
+@keyframes lf-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MAIN HEADINGS */
+#root main h1 {
+  letter-spacing: -0.8px;
+}
+
+#root main h3 {
+  letter-spacing: -0.25px;
+}
+
+/* PRIMARY BUTTONS */
+#root main button[class*="from-violet-600"] {
+  box-shadow: 0 7px 22px rgba(124, 58, 237, 0.2);
+  transition: all 0.25s ease;
+}
+
+#root main button[class*="from-violet-600"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 30px rgba(124, 58, 237, 0.32);
+  filter: brightness(1.08);
+}
+
+/* DASHBOARD CARDS */
+#root main .rounded-2xl.border {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+#root main .rounded-2xl.border:hover {
+  border-color: rgba(139, 92, 246, 0.23);
+}
+
+/* STATISTIC CARDS */
+#root main .grid > .rounded-2xl.border.group {
+  position: relative;
+  overflow: hidden;
+  min-height: 158px;
+  background:
+    linear-gradient(145deg, rgba(139, 92, 246, 0.055), transparent 65%),
+    var(--bg-card) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.09);
+}
+
+#root main .grid > .rounded-2xl.border.group::after {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  right: -55px;
+  bottom: -65px;
+  border-radius: 50%;
+  background: rgba(139, 92, 246, 0.13);
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+#root main .grid > .rounded-2xl.border.group:hover {
+  transform: translateY(-5px);
+  border-color: rgba(139, 92, 246, 0.42);
+  box-shadow: 0 16px 38px rgba(76, 29, 149, 0.13);
+}
+
+/* STATISTIC VALUES */
+#root main .grid > .rounded-2xl.border.group h2 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+/* RECENT PAGES TABLE */
+#root main table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+#root main table thead th {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+#root main table tbody tr {
+  transition: background 0.2s ease;
+}
+
+#root main table tbody tr:hover {
+  background: rgba(139, 92, 246, 0.045);
+}
+
+#root main table tbody td {
+  padding-top: 17px;
+  padding-bottom: 17px;
+}
+
+/* QUICK ACTIONS */
+#root main button[class*="border-[var(--border-color)]"] {
+  transition: all 0.22s ease;
+}
+
+#root main button[class*="border-[var(--border-color)]"]:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 92, 246, 0.35);
+}
+
+/* MY PAGES CARDS */
+#root main .sm\:grid-cols-2.xl\:grid-cols-3 > .rounded-2xl {
+  box-shadow: 0 9px 30px rgba(0, 0, 0, 0.1);
+}
+
+#root main .sm\:grid-cols-2.xl\:grid-cols-3 > .rounded-2xl:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 42px rgba(76, 29, 149, 0.14);
+}
+
+#root main .sm\:grid-cols-2.xl\:grid-cols-3 > .rounded-2xl > div:first-child {
+  position: relative;
+  overflow: hidden;
+}
+
+#root main .sm\:grid-cols-2.xl\:grid-cols-3 > .rounded-2xl > div:first-child::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: rgba(139, 92, 246, 0.13);
+  filter: blur(35px);
+}
+
+/* STATUS LABELS */
+#root main span[class*="bg-emerald-500"],
+#root main span[class*="bg-amber-500"] {
+  letter-spacing: 0.2px;
+}
+
+/* THREE DOTS MENU */
+#root main .absolute.right-0.top-10 {
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+  animation: lf-menu-enter 0.18s ease both;
+}
+
+@keyframes lf-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* FOOTER */
+#root main footer {
+  border-top-color: rgba(139, 92, 246, 0.13);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  #root aside.fixed {
+    width: min(280px, 85vw);
+  }
+
+  #root main > header {
+    height: 70px;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  #root main > div {
+    padding: 18px;
+  }
+
+  #root main .grid > .rounded-2xl.border.group {
+    min-height: 140px;
+  }
+
+  #root main .grid > .rounded-2xl.border.group h2 {
+    font-size: 28px;
+  }
+
+  #root main table {
+    font-size: 12px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  #root main > div {
+    padding: 13px;
+  }
+
+  #root main h1 {
+    font-size: 23px;
+  }
+
+  #root main > header h2 {
+    font-size: 14px;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================
+   MILESTONE 8 — MOBILE RESPONSIVE FIX
+   ========================================== */
+
+@media (max-width: 380px) {
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  #root > div,
+  #root main {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* MOBILE HEADER */
+  #root main > header {
+    width: 100%;
+    min-width: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+    gap: 6px;
+  }
+
+  #root main > header > div:first-child {
+    min-width: 0;
+    flex: 1;
+    gap: 8px;
+  }
+
+  #root main > header > div:first-child > div {
+    min-width: 0;
+  }
+
+  #root main > header > div:last-child {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  #root main > header button {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  #root main > header h2 {
+    font-size: 13px;
+  }
+
+  /* PAGE CONTENT */
+  #root main > div {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 13px;
+    overflow-x: hidden;
+  }
+
+  #root main > div > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* HEADINGS AND DESCRIPTION */
+  #root main h1 {
+    font-size: 21px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  #root main p {
+    overflow-wrap: break-word;
+  }
+
+  /* CREATE PAGE BUTTON */
+  #root main > div > div:first-child > button {
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+  }
+
+  /* DASHBOARD GRID */
+  #root main .grid {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #root main .grid > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* STAT CARDS */
+  #root main .grid > .rounded-2xl.border.group {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* TABLE */
+  #root main .overflow-x-auto {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* ==========================================
+   MILESTONE 8 — VISUAL EDITOR MOBILE FIX
+   ========================================== */
+
+@media (max-width: 768px) {
+  .lf-editor {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Editor heading */
+  .lf-editor-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 12px !important;
+    padding: 12px !important;
+  }
+
+  .lf-editor-brand {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+  }
+
+  .lf-editor-brand > div {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .lf-editor-brand strong,
+  .lf-editor-brand span {
+    display: block !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* Toolbar */
+  .lf-editor-toolbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+  }
+
+  .lf-save-status {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
+
+  .lf-editor-device-controls {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    gap: 6px !important;
+  }
+
+  .lf-editor-save,
+  .lf-editor-export {
+    flex: 1 1 130px !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+  }
+
+  /* Main workspace — stack panels vertically */
+  .lf-editor-workspace {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 12px !important;
+  }
+
+  /* Settings and blocks panel */
+  .lf-editor-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    max-height: 50vh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  .lf-editor-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Landing page canvas */
+  .lf-editor-canvas-area {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .lf-editor-canvas-label {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+    padding: 12px !important;
+  }
+
+  .lf-editor-canvas {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 480px !important;
+    overflow: auto !important;
+  }
+
+  /* GrapesJS panels and controls */
+  .lf-editor #lf-blocks,
+  .lf-editor #lf-styles {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .lf-editor .gjs-blocks-c {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .lf-editor .gjs-block {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .lf-editor input,
+  .lf-editor select,
+  .lf-editor textarea {
+    width: 100%;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .lf-editor button {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 380px) {
+  .lf-editor-header {
+    padding: 9px !important;
+  }
+
+  .lf-editor-toolbar {
+    gap: 6px !important;
+  }
+
+  .lf-editor-toolbar button {
+    min-height: 36px;
+  }
+
+  .lf-editor-save,
+  .lf-editor-export {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
+
+  .lf-editor-sidebar {
+    max-height: 45vh !important;
+  }
+
+  .lf-editor-canvas {
+    min-height: 420px !important;
+  }
+
+  .lf-editor .gjs-blocks-c {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* ==========================================
+   MILESTONE 8 — SHOW LANDING PAGE CANVAS FIRST
+   ========================================== */
+
+@media (max-width: 768px) {
+  .lf-editor-workspace {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* Show the actual landing page first */
+  .lf-editor-canvas-area {
+    order: -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    display: block !important;
+    overflow: hidden !important;
+  }
+
+  .lf-editor-canvas-label {
+    order: -1 !important;
+  }
+
+  .lf-editor-canvas {
+    width: 100% !important;
+    min-height: 520px !important;
+    overflow: auto !important;
+  }
+
+  /* Keep editor tools accessible below the canvas */
+  .lf-editor-sidebar {
+    order: 1 !important;
+    width: 100% !important;
+    max-height: 45vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+}
