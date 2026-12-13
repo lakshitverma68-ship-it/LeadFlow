@@ -361,6 +361,36 @@ function VisualEditor({ pageId, pageName = 'Landing Page', onBack }) {
       try {
         const { default: grapesjs } = await import('grapesjs')
 
+        // Load the saved page from the database, so it opens on any
+        // device. If the server is unreachable we fall back to the
+        // copy stored in this browser.
+        let databaseDraft = null
+
+        if (pageId) {
+          try {
+            const response = await fetch(
+              `${API_BASE}/api/pages/${encodeURIComponent(pageId)}`
+            )
+
+            if (response.ok) {
+              const savedPage = await response.json()
+
+              if (
+                typeof savedPage.html === 'string' &&
+                savedPage.html.trim().length > 0
+              ) {
+                databaseDraft = {
+                  html: savedPage.html,
+                  css: typeof savedPage.css === 'string' ? savedPage.css : '',
+                  seoSettings: savedPage.settings?.seo || null,
+                }
+              }
+            }
+          } catch (error) {
+            console.warn('Could not load the page from the database:', error)
+          }
+        }
+
         if (cancelled || !editorElement.current) return
 
     // GrapesJS renders the page inside its own iframe. The iframe width is
@@ -754,7 +784,9 @@ function VisualEditor({ pageId, pageName = 'Landing Page', onBack }) {
     let draftRecovered = false
 
     try {
-      const savedDraft = localStorage.getItem(storageKey)
+      const savedDraft = databaseDraft
+        ? JSON.stringify(databaseDraft)
+        : localStorage.getItem(storageKey)
 
       if (savedDraft) {
         const draft = JSON.parse(savedDraft)
@@ -771,7 +803,9 @@ function VisualEditor({ pageId, pageName = 'Landing Page', onBack }) {
           }
 
           draftRecovered = true
-          setSaveStatus('Draft recovered')
+          setSaveStatus(
+            databaseDraft ? 'Loaded from database' : 'Draft recovered'
+          )
         }
       }
     } catch (error) {
@@ -1856,7 +1890,7 @@ function VisualEditor({ pageId, pageName = 'Landing Page', onBack }) {
       const formValues = Object.fromEntries(new FormData(form).entries());
 
       try {
-        const response = await const response = await fetch(API_BASE + '/api/public/leads', {
+        const response = await fetch(API_BASE + '/api/leads', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -2489,7 +2523,8 @@ ${submissionScript}
               className={`lf-save-dot ${
                 saveStatus === 'Saved' ||
                 saveStatus === 'Saved to database' ||
-                saveStatus === 'Draft recovered'
+                saveStatus === 'Draft recovered' ||
+                saveStatus === 'Loaded from database'
                   ? 'saved'
                   : saveStatus === 'Save failed' ||
                     saveStatus === 'Recovery failed'
