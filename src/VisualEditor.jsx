@@ -1856,7 +1856,7 @@ function VisualEditor({ pageId, pageName = 'Landing Page', onBack }) {
       const formValues = Object.fromEntries(new FormData(form).entries());
 
       try {
-        const response = await fetch(API_BASE + '/api/leads', {
+        const response = await const response = await fetch(API_BASE + '/api/public/leads', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

@@ -1,5 +1,6 @@
 require('dotenv').config()
 const express = require('express')
+const crypto = require('node:crypto')
 const mongoose = require('mongoose')
 const cors = require('cors')
 const helmet = require('helmet')
@@ -94,6 +95,59 @@ const publicLeadLimiter = rateLimit({
 app.use('/api', apiLimiter)
 app.use('/api/import-url', importLimiter)
 app.use('/api/public/leads', publicLeadLimiter)
+// ======================================================
+// ADMIN PROTECTION
+// ======================================================
+
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: { message: 'Too many login attempts. Please try again later.' },
+})
+
+app.use('/api/admin/login', loginLimiter)
+
+function safeEqual(a, b) {
+  const hashA = crypto.createHash('sha256').update(String(a)).digest()
+  const hashB = crypto.createHash('sha256').update(String(b)).digest()
+  return crypto.timingSafeEqual(hashA, hashB)
+}
+
+// These API paths stay open to everyone
+const PUBLIC_API_PATHS = new Set(['/health', '/public/leads', '/admin/login'])
+
+function requireAdmin(req, res, next) {
+  if (req.method === 'OPTIONS' || PUBLIC_API_PATHS.has(req.path)) {
+    return next()
+  }
+
+  const header = req.get('authorization') || ''
+  const supplied = header.startsWith('Bearer ') ? header.slice(7) : ''
+
+  if (supplied && safeEqual(supplied, process.env.ADMIN_PASSWORD)) {
+    return next()
+  }
+
+  return res.status(401).json({ message: 'Please log in as the admin.' })
+}
+
+app.use('/api', requireAdmin)
+
+app.post('/api/admin/login', (req, res) => {
+  const supplied = String(req.body?.password || '')
+
+  if (!supplied || !safeEqual(supplied, process.env.ADMIN_PASSWORD)) {
+    return res.status(401).json({ message: 'Wrong password.' })
+  }
+
+  res.json({ message: 'Logged in.' })
+})
+
+app.get('/api/admin/check', (req, res) => {
+  res.json({ ok: true })
+})
 
 
 // ======================================================
@@ -1415,6 +1469,14 @@ async function startServer() {
     process.exit(1)
   }
 
+  if (!process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD.length < 8) {
+    console.error(
+      'Missing ADMIN_PASSWORD (at least 8 characters). Add it to backend/.env.'
+    )
+
+    process.exit(1)
+  }
+
   try {
     await mongoose.connect(process.env.MONGODB_URI)
 
@@ -1428,5 +1490,4 @@ async function startServer() {
     process.exit(1)
   }
 }
-
 startServer()
